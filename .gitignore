@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Exclude raw heavy source PDFs (>30MB-83MB) from git; all extracted web assets live in public/assets/
+*.pdf

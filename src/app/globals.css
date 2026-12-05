@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F7F5F0;
+  --color-ivory-muted: #EEEAE2;
+  --color-obsidian: #171717;
+  --color-charcoal: #292725;
+  --color-stone: #706B64;
+  --color-champagne: #B49A78;
+  --color-white: #FFFFFF;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-primary: #F7F5F0;
+  --bg-secondary: #EEEAE2;
+  --text-primary: #171717;
+  --text-secondary: #706B64;
+  --accent-champagne: #B49A78;
+  --surface-charcoal: #292725;
+  --surface-white: #FFFFFF;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="ar"] body,
+[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+html[lang="en"] body {
+  font-family: var(--font-sans);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+html[lang="ar"] .font-editorial,
+[lang="ar"] .font-editorial {
+  font-family: var(--font-arabic);
+  letter-spacing: -0.01em;
+}
+
+/* Instant, crisp touch interactions on iOS Safari & Android */
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe-area padding helpers for iPhone notch / Dynamic Island / home indicator */
+.pt-safe-header {
+  padding-top: calc(0.875rem + env(safe-area-inset-top, 0px));
+}
+
+.pt-safe-header-scrolled {
+  padding-top: calc(0.625rem + env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Refined, calm entrance animations (GPU transform + opacity only) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 520ms var(--ease-editorial) both;
+}
+
+.animate-hero-scale {
+  animation: heroFadeScale 600ms var(--ease-editorial) both;
+}
+
+.animate-modal-in {
+  animation: modalEnter 240ms var(--ease-editorial) both;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial focus ring */
+:focus-visible {
+  outline: 2px solid #B49A78;
+  outline-offset: 3px;
+}
