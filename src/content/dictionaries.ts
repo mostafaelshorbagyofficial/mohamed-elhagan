@@ -3,7 +3,7 @@ import type { Locale } from "@/data/verified-profile";
 export const DICTIONARIES = {
   en: {
     meta: {
-      title: "Mohamed Elhagan — Creative Director, Producer & Media Personality",
+      title: "Mohamed Elhagan | Official Website",
       description:
         "Official personal brand platform of Mohamed Elhagan — Creative Director, Media Personality, Producer, Content Creator, and Founder & CEO of ProMedia Production House. Over two decades of visual storytelling between Cairo and Paris.",
     },
@@ -194,7 +194,7 @@ export const DICTIONARIES = {
   },
   ar: {
     meta: {
-      title: "محمد الهجان — مدير إبداعي ومنتج وإعلامي | المؤسس والرئيس التنفيذي لـ ProMedia",
+      title: "محمد الهجان | الموقع الرسمي",
       description:
         "الموقع الرسمي للعلامة الشخصية لمحمد الهجان — مدير إبداعي، إعلامي، منتج، صانع محتوى، والمؤسس والرئيس التنفيذي لشركة بروميديا للإنتاج الإعلامي. أكثر من عشرين عاماً في صناعة القصص والإنتاج المرئي بين القاهرة وباريس.",
     },

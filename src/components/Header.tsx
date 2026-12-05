@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Globe } from "lucide-react";
 import type { Locale } from "@/data/verified-profile";
 import { getDictionary } from "@/content/dictionaries";
@@ -47,6 +48,8 @@ export function Header({ locale }: HeaderProps) {
     };
   }, [mobileOpen]);
 
+  const homeHref = locale === "ar" ? "/ar" : "/";
+
   const navLinks = [
     { href: "#about", label: t.nav.about },
     { href: "#journey", label: t.nav.journey },
@@ -61,30 +64,43 @@ export function Header({ locale }: HeaderProps) {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,border-color,padding] duration-200 ease-out ${
         scrolled
-          ? "bg-[#F7F5F0]/95 backdrop-blur-sm border-b border-[#171717]/10 shadow-[0_2px_16px_rgba(23,23,23,0.06)] pt-safe-header-scrolled pb-2.5"
-          : "bg-[#171717]/55 pt-safe-header pb-3.5"
+          ? "bg-[#171717]/95 backdrop-blur-md border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.22)] pt-safe-header-scrolled pb-2.5"
+          : "bg-[#171717]/60 pt-safe-header pb-3.5"
       }`}
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
-        <a
-          href="#top"
-          className={`font-editorial text-sm sm:text-lg lg:text-xl tracking-[0.1em] sm:tracking-[0.14em] uppercase font-medium truncate min-w-0 py-1.5 transition-colors duration-200 ${
-            scrolled ? "text-[#171717]" : "text-white"
-          }`}
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-3 sm:gap-4 min-w-0">
+        {/* Official ELHAGAN Brand Logo — Horizontal Lockup on Desktop, Monogram on Mobile */}
+        <Link
+          href={homeHref}
+          aria-label={locale === "ar" ? "محمد الهجان — الصفحة الرئيسية" : "Mohamed Elhagan — Home"}
+          className="inline-flex items-center min-h-[44px] py-1 shrink-0 transition-opacity duration-200 hover:opacity-90 active:scale-[0.985]"
         >
-          {t.nav.brand}
-        </a>
+          {/* Mobile compact monogram */}
+          <Image
+            src="/assets/brand/elhagan-monogram.png"
+            alt="ELHAGAN"
+            width={703}
+            height={626}
+            priority
+            className="sm:hidden h-8 w-auto object-contain select-none"
+          />
+          {/* Desktop refined horizontal lockup (Monogram + ELHAGAN wordmark) */}
+          <Image
+            src="/assets/brand/elhagan-lockup-horizontal.png"
+            alt="ELHAGAN — Mohamed Elhagan Official"
+            width={548}
+            height={160}
+            priority
+            className="hidden sm:block h-8 lg:h-9 w-auto object-contain select-none"
+          />
+        </Link>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-7 shrink-0">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`text-xs uppercase tracking-[0.16em] font-medium py-1.5 transition-colors duration-200 ${
-                scrolled
-                  ? "text-[#171717]/85 hover:text-[#B49A78]"
-                  : "text-white/90 hover:text-[#B49A78]"
-              }`}
+              className="text-xs uppercase tracking-[0.16em] font-medium py-1.5 text-white/88 hover:text-[#B49A78] transition-colors duration-200"
             >
               {item.label}
             </a>
@@ -94,11 +110,7 @@ export function Header({ locale }: HeaderProps) {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href={t.nav.switchHref}
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[38px] px-3.5 rounded-[10px] text-xs tracking-wider border font-medium transition-all duration-200 active:scale-[0.97] ${
-              scrolled
-                ? "border-[#171717]/18 text-[#171717] hover:border-[#B49A78] hover:text-[#B49A78]"
-                : "border-white/30 text-white hover:border-[#B49A78] hover:text-[#B49A78]"
-            }`}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[38px] px-3.5 rounded-[10px] text-xs tracking-wider border border-white/25 text-white hover:border-[#B49A78] hover:text-[#B49A78] font-medium transition-all duration-200 active:scale-[0.97]"
             aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
           >
             <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -108,11 +120,7 @@ export function Header({ locale }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-[10px] transition-all duration-200 active:scale-[0.96] ${
-              scrolled
-                ? "text-[#171717] hover:bg-[#171717]/6"
-                : "text-white hover:bg-white/10"
-            }`}
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-[10px] text-white hover:bg-white/10 transition-all duration-200 active:scale-[0.96]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
           >

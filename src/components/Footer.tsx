@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import type { Locale } from "@/data/verified-profile";
 import { PROFILE_CONTACT, SOCIAL_PROFILES } from "@/data/verified-profile";
@@ -10,15 +11,26 @@ interface FooterProps {
 
 export function Footer({ locale }: FooterProps) {
   const t = getDictionary(locale);
+  const homeHref = locale === "ar" ? "/ar" : "/";
 
   return (
     <footer className="bg-[#171717] text-white border-t border-white/10 pb-safe">
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5">
-            <p className="font-editorial text-2xl sm:text-3xl tracking-[0.12em] uppercase">
-              {t.nav.brand}
-            </p>
+            <Link
+              href={homeHref}
+              aria-label={locale === "ar" ? "محمد الهجان — الصفحة الرئيسية" : "Mohamed Elhagan — Home"}
+              className="inline-block transition-opacity duration-200 hover:opacity-90"
+            >
+              <Image
+                src="/assets/brand/elhagan-lockup-horizontal.png"
+                alt="ELHAGAN — Mohamed Elhagan Official"
+                width={548}
+                height={160}
+                className="h-9 sm:h-10 w-auto object-contain select-none"
+              />
+            </Link>
             <p className="mt-3 text-sm text-white/65 max-w-md leading-relaxed">
               {t.footer.tagline}
             </p>
